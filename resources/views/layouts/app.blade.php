@@ -115,12 +115,16 @@
 
 <nav class="gp-sidebar">
     <div class="logo">♻️</div>
-
+    
     <a href="{{ route('dashboard') }}"          data-label="Dashboard"      class="{{ request()->routeIs('dashboard')         ? 'active' : '' }}"><i class="bi bi-house-door-fill"></i></a>
     <a href="{{ route('reciclaje.index') }}"    data-label="Mis reciclajes" class="{{ request()->routeIs('reciclaje.*')       ? 'active' : '' }}"><i class="bi bi-recycle"></i></a>
     <a href="{{ route('premios.index') }}"      data-label="Premios"        class="{{ request()->routeIs('premios.*')         ? 'active' : '' }}"><i class="bi bi-gift-fill"></i></a>
-    <a href="{{ route('dispositivos.index') }}" data-label="Dispositivos"   class="{{ request()->routeIs('dispositivos.*')    ? 'active' : '' }}"><i class="bi bi-cpu-fill"></i></a>
+    <a href="{{ route('dispositivos.index') }}" data-label="Dispositivos"   class="{{ request()->routeIs('dispositivos.*') ? 'active' : '' }}"><i class="bi bi-cpu-fill"></i></a>
+    <a href="{{ route('mapa.index') }}" data-label="Mapa de puntos" class="{{ request()->routeIs('mapa.*') ? 'active' : '' }}"><i class="bi bi-map-fill"></i></a>
     <a href="{{ route('perfil.show') }}"        data-label="Mi perfil"      class="{{ request()->routeIs('perfil.*')          ? 'active' : '' }}"><i class="bi bi-person-circle"></i></a>
+
+
+    <a href="{{ route('ranking') }}" data-label="Ranking" class="{{ request()->routeIs('ranking') ? 'active' : '' }}">  <i class="bi bi-trophy-fill"></i> </a>
 
     @if(Auth::user()->role?->nombre === 'admin')
         <div class="sidebar-divider"></div>
@@ -154,7 +158,7 @@
 
     <div class="gp-content">
         @if(session('success'))
-            <div class="gp-alert"><i class="bi bi-check-circle-fill"></i> {{ session('success') }}</div>
+            <div class="gp-alert"><i class="bi bi-check-circle-fill"></i> {!! session('success') !!}</div>
         @endif
         @if($errors->any())
             <div class="gp-alert gp-alert-error"><i class="bi bi-exclamation-circle-fill"></i> {{ $errors->first() }}</div>

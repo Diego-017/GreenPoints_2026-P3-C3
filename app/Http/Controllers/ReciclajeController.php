@@ -62,7 +62,7 @@ class ReciclajeController extends Controller
         }
 
         return redirect()->route('reciclaje.index')
-            ->with('success', "¡Acción registrada! +{$accion->puntos_otorgados} puntos. Revisa tu correo 📧");
+            ->with('success', "¡Acción registrada! +{$accion->puntos_otorgados} puntos. <a href='/comprobante/{$registro->id}' target='_blank' style='color:#4ade80;font-weight:700;'>Ver comprobante QR →</a>");
     }
 
     public function destroy($id)

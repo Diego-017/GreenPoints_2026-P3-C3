@@ -30,7 +30,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Dispositivo / Punto ecológico</label>
+                    <label class="form-label">Dispositivo / Punto ecológico <a href="{{ route('mapa.index') }}" target="_blank" style="color:var(--gp-accent);font-size:.75rem;margin-left:6px;"><i class="bi bi-map me-1"></i>Ver mapa</a></label>
                     <select name="dispositivo_id" class="form-select">
                         <option value="">— Sin dispositivo específico —</option>
                         @foreach($dispositivos as $d)

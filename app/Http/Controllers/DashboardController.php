@@ -56,5 +56,15 @@ class DashboardController extends Controller
             'ultimosRegistros', 'materialesDona',
             'co2Reducido', 'arboles', 'actividadMensual'
         ));
+        
     }
+
+    public function ranking()
+{
+    $usuarios = \App\Models\User::orderByDesc('puntos')
+        ->take(10)
+        ->get();
+
+    return view('ranking', compact('usuarios'));
+}
 }

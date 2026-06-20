@@ -11,11 +11,24 @@ class Dispositivo extends Model
         'ubicacion',
         'descripcion',
         'imagen',
-        'estado',   // activo | mantenimiento | inactivo
+        'estado',
+        'latitud',
+        'longitud',
+    ];
+
+    protected $casts = [
+        'latitud'  => 'float',
+        'longitud' => 'float',
     ];
 
     public function registros()
     {
         return $this->hasMany(RegistroAccion::class, 'dispositivo_id');
+    }
+
+    // Helper: tiene coordenadas válidas
+    public function tieneCoordenadas(): bool
+    {
+        return !is_null($this->latitud) && !is_null($this->longitud);
     }
 }

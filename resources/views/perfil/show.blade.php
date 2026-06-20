@@ -76,7 +76,108 @@
                 <div style="background:var(--gp-green);height:100%;width:{{ $pct }}%;border-radius:10px;"></div>
             </div>
         </div>
+<div class="gp-card mb-3">
+    <div class="gp-card-title">
+        <i class="bi bi-award-fill"></i> Mis Insignias y Logros
+    </div>
 
+    @php
+        $logros = [];
+
+        // Por puntos
+        if($user->puntos >= 100){
+            $logros[] = ['icono' => '🌱', 'nombre' => 'Eco Novato', 'desc' => 'Alcanzaste 100 puntos.'];
+        }
+
+        if($user->puntos >= 300){
+            $logros[] = ['icono' => '♻️', 'nombre' => 'Reciclador Activo', 'desc' => 'Acumulaste 300 puntos.'];
+        }
+
+        if($user->puntos >= 500){
+            $logros[] = ['icono' => '🌿', 'nombre' => 'Guardián Verde', 'desc' => 'Acumulaste 500 puntos.'];
+        }
+
+        if($user->puntos >= 1000){
+            $logros[] = ['icono' => '🏆', 'nombre' => 'Eco Champion', 'desc' => 'Superaste los 1000 puntos.'];
+        }
+
+        // Por reciclajes
+        if($totalReg >= 1){
+            $logros[] = ['icono' => '🎉', 'nombre' => 'Primer Reciclaje', 'desc' => 'Registraste tu primer reciclaje.'];
+        }
+
+        if($totalReg >= 10){
+            $logros[] = ['icono' => '📦', 'nombre' => 'Reciclador Frecuente', 'desc' => 'Completaste 10 reciclajes.'];
+        }
+
+        if($totalReg >= 25){
+            $logros[] = ['icono' => '🚀', 'nombre' => 'Súper Reciclador', 'desc' => 'Completaste 25 reciclajes.'];
+        }
+
+        // Por canjes
+        if($totalCanjes >= 1){
+            $logros[] = ['icono' => '🎁', 'nombre' => 'Primer Canje', 'desc' => 'Canjeaste tu primer premio.'];
+        }
+    @endphp
+
+    @if(count($logros))
+        <div class="row g-3">
+            @foreach($logros as $logro)
+                <div class="col-md-6">
+                    <div style="
+                        background:var(--gp-bg);
+                        border:1px solid rgba(74,222,128,.2);
+                        border-radius:12px;
+                        padding:14px;
+                        height:100%;
+                        display:flex;
+                        align-items:center;
+                        gap:12px;
+                    ">
+                        <div style="
+                            font-size:2rem;
+                            width:55px;
+                            height:55px;
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            background:white;
+                            border-radius:50%;
+                            border:2px solid var(--gp-green);
+                        ">
+                            {{ $logro['icono'] }}
+                        </div>
+
+                        <div>
+                            <div style="
+                                font-weight:700;
+                                color:var(--gp-text);
+                                font-size:.95rem;
+                            ">
+                                {{ $logro['nombre'] }}
+                            </div>
+
+                            <div style="
+                                color:var(--gp-muted);
+                                font-size:.8rem;
+                            ">
+                                {{ $logro['desc'] }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    @else
+        <div style="
+            text-align:center;
+            padding:20px;
+            color:var(--gp-muted);
+        ">
+            Aún no has desbloqueado insignias.
+        </div>
+    @endif
+</div>
         <div class="gp-card">
             <div class="gp-card-title"><i class="bi bi-lock-fill"></i> Cambiar contraseña</div>
             <form method="POST" action="{{ route('perfil.password') }}">
